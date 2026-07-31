@@ -38,6 +38,18 @@ HEADERS = {
     "Content-Type": "application/json"
 }
 
+# Added field checking script
+def print_fields():
+    schema_url = f"https://api.airtable.com/v0/meta/bases/{BASE_ID}/tables"
+    resp = requests.get(schema_url, headers=HEADERS)
+    tables = resp.json().get("tables", [])
+    for table in tables:
+        if table["name"] == TABLE_NAME:
+            print(f"\nFields in '{TABLE_NAME}':")
+            for field in table["fields"]:
+                print(f"  → '{field['name']}' (type: {field['type']})")
+
+print_fields()
 
 def load_csv(filepath: str) -> list[dict]:
     """Read records from CSV and return as a list of field dicts."""
