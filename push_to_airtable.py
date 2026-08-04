@@ -1,11 +1,11 @@
 """
-Airtable CSV Push
+Airtable CSV Push, EPastore 08/04/2026
 ==================
 Reads records from a CSV file and pushes them to Airtable.
 
   Base:  Digital Content Calendar
   Table: Social_Media_2026
-  Fields: Name, Post Date, Notes
+  Fields: Name, Content Date, Post Date, Notes
 
 Setup:
   1. pip install requests
@@ -24,9 +24,9 @@ import time
 import sys
 import requests
 
-# ── CONFIGURE THESE ──────────────────────────────────────────────────────────
-AIRTABLE_API_KEY = open("airtable.txt").read() # "your_personal_access_token_here"
-BASE_ID          = open("base.txt").read()         # e.g. appABC123XYZ
+# ── CONFIGURATION ──────────────────────────────────────────────────────────
+AIRTABLE_API_KEY = open("airtable.txt").read() 
+BASE_ID          = open("base.txt").read()      
 TABLE_NAME       = "Social_Media_2026"
 CSV_FILE         = "content_calendar_may2026.csv"
 # ─────────────────────────────────────────────────────────────────────────────
@@ -38,7 +38,7 @@ HEADERS = {
     "Content-Type": "application/json"
 }
 
-# Added field checking script
+# Added field checking script, EPastore 08/03/2026
 def print_fields():
     schema_url = f"https://api.airtable.com/v0/meta/bases/{BASE_ID}/tables"
     resp = requests.get(schema_url, headers=HEADERS)
@@ -49,6 +49,7 @@ def print_fields():
             for field in table["fields"]:
                 print(f"  → '{field['name']}' (type: {field['type']})")
 
+# called field checking script, EPastore 08/03/2026
 print_fields()
 
 def load_csv(filepath: str) -> list[dict]:
@@ -58,7 +59,6 @@ def load_csv(filepath: str) -> list[dict]:
         with open(filepath, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
-                # Strip whitespace from all values
                 records.append({k: v.strip() for k, v in row.items()})
     except FileNotFoundError:
         print(f"\n❌ CSV file not found: {filepath}")
@@ -98,7 +98,7 @@ def push_records(records: list[dict]):
             print(f"  ❌ {i:02d}/{total} – {record.get('Name', '')} → Exception: {e}")
             failed.append(record.get("Name", f"Row {i}"))
 
-        # Airtable rate limit: 5 requests/sec — pause to stay safe
+        # Airtable rate limit: 5 requests/sec
         time.sleep(0.25)
 
     print(f"\n{'='*55}")
