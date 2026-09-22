@@ -28,7 +28,7 @@ import requests
 AIRTABLE_API_KEY = open("airtable.txt").read() 
 BASE_ID          = open("base.txt").read()      
 TABLE_NAME       = "Social_Media_2026"
-CSV_FILE         = "content_calendar_may2026.csv"
+CSV_FILE         = "100_days_of_sql_content_calendar.csv"
 # ─────────────────────────────────────────────────────────────────────────────
 
 URL = f"https://api.airtable.com/v0/{BASE_ID}/{TABLE_NAME}"
